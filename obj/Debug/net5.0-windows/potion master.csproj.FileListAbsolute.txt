@@ -1,0 +1,19 @@
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.exe
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.deps.json
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.runtimeconfig.json
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.runtimeconfig.dev.json
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.dll
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.pdb
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion_master.Form1.resources
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.csproj.GenerateResource.cache
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.AssemblyInfoInputs.cache
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.AssemblyInfo.cs
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.csproj.CoreCompileInputs.cache
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.dll
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\refint\potion master.dll
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.pdb
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.genruntimeconfig.cache
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\ref\potion master.dll
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.dll.config
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion_master.SettingsForm.resources
