@@ -13,7 +13,7 @@ namespace potion_master
         public List<Vial> Vials { get; private set; }
         private Stack<Move> moveHistory = new Stack<Move>();
         public int UndosLeft { get; private set; }
-        public int Score { get; private set; }
+        public int Score { get; set; }
         public int BestScore { get; private set; }
 
         private int segmentsCount;
@@ -102,22 +102,37 @@ namespace potion_master
             return Vials.All(vial => vial.IsEmpty || vial.HasSingleColor);
         }
 
-        public void PerformMove(Vial source, Vial target)
+        public void PerformMove(Vial source, Vial target, Color color, int segmentCount)
         {
-            if (source.IsEmpty || target.GetSegments().Count() >= target.MaxCapacity)
+            if (source.IsEmpty || target.GetSegments().Count() + segmentCount > target.MaxCapacity)
                 return;
 
-            Color movingColor = source.Peek();
-            int moveCount = 0;
+          
+            if (source.Peek() != color)
+                return;
 
-            while (!source.IsEmpty && source.Peek() == movingColor && target.GetSegments().Count() < target.MaxCapacity)
+   
+            if (!target.IsEmpty && target.Peek() != color)
+                return;
+
+            for (int i = 0; i < segmentCount; i++)
             {
-                target.Push(source.Pop());
-                moveCount++;
+                if (!source.IsEmpty && source.Peek() == color)
+                {
+                    target.Push(source.Pop());
+                }
+                else
+                {
+                    break; 
+                }
             }
 
-            moveHistory.Push(new Move(target, source, moveCount));
+            if (segmentCount > 0)
+            {
+                moveHistory.Push(new Move(target, source, segmentCount));
+            }
         }
+
 
         public void UndoMove()
         {

@@ -17,3 +17,4 @@ C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\
 C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\ref\potion master.dll
 C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\bin\Debug\net5.0-windows\potion master.dll.config
 C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion_master.SettingsForm.resources
+C:\Users\pczec\Desktop\Studia\SEM4\Graphical Enviroment\potion master\obj\Debug\net5.0-windows\potion master.sourcelink.json

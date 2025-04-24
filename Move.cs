@@ -24,8 +24,11 @@ namespace potion_master
         {
             for (int i = 0; i < Amount; i++)
             {
-                Color color = Target.Pop();
-                Source.Push(color);
+                /*Color color = Target.Pop();
+                Source.Push(color);*/
+                Color color = Source.Pop();
+                Target.Push(color);
+
             }
         }
     }

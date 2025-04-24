@@ -7,9 +7,10 @@ namespace potion_master
 {
     public partial class Form1 : Form
     {
-        private GameManager gameManager;
-        private VialControl selectedVialControl = null;
-        private Label congratulationsLabel;
+        public GameManager gameManager;
+        ///private VialControl selectedVialControl = null;
+        //private Label congratulationsLabel;
+        public VialControl SelectedVialControl { get; private set; }
 
         public Form1()
         {
@@ -21,17 +22,6 @@ namespace potion_master
 
         private void InitializeGameUI()
         {
-            congratulationsLabel = new Label
-            {
-                Text = "CONGRATULATIONS!",
-                AutoSize = true,
-                Font = new Font("Arial", 14, FontStyle.Bold),
-                ForeColor = Color.White,
-                Visible = false,
-                Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
-                Location = new Point(ClientSize.Width - 380, ClientSize.Height - 50)
-            };
-            Controls.Add(congratulationsLabel);
 
             // Button Events
             undoButton.Click += undoButton_Click;
@@ -97,13 +87,13 @@ namespace potion_master
             };
 
             gameManager = new GameManager(segments, vials, empty, undos);
-            congratulationsLabel.Visible = false;
+            congratulationlabel.Visible = false;
             nextPuzzleButton.Enabled = false;
             RenderVials();
             UpdateUI();
         }
 
-        private void RenderVials()
+        public void RenderVials()
         {
             if (gameManager == null || gameManager.Vials == null)
                 return;
@@ -119,27 +109,27 @@ namespace potion_master
             int vialsPerRow = Math.Min(maxVialsPerRow, vialCount);
             int rows = (int)Math.Ceiling((float)vialCount / vialsPerRow);
 
-            // Step 1: Calculate vial height based on number of rows
-            int totalVerticalSpacing = panelHeight / 20; // 5% of panel height for top+bottom spacing
-            int vSpacing = totalVerticalSpacing / (rows + 1); // space between rows
+            
+            int totalVerticalSpacing = panelHeight / 20; 
+            int vSpacing = totalVerticalSpacing / (rows + 1); 
             int vialHeight = (panelHeight - vSpacing * (rows + 1));
             vialHeight /= rows;
 
-            // Step 2: Calculate vial width based on height (keep proportion, e.g., 1:3 ratio)
-            float aspectRatio = 1f / 3f; // Width to height ratio
+            
+            float aspectRatio = 1f / 3f; 
             int vialWidth = (int)(vialHeight * aspectRatio);
 
-            // Step 3: Calculate horizontal spacing based on vial width
+
             int totalHSpacing = panelWidth - (vialWidth * vialsPerRow);
             int hSpacing = totalHSpacing / (vialsPerRow + 1);
 
-            // Center grid vertically and horizontally
+     
             int startX = hSpacing;
             int startY = vSpacing;
 
             for (int i = 0; i < vialCount; i++)
             {
-                var vialControl = new VialControl(gameManager.Vials[i]);
+                var vialControl = new VialControl(gameManager.Vials[i],gameManager,this);
                 vialControl.Width = vialWidth;
                 vialControl.Height = vialHeight;
 
@@ -149,14 +139,14 @@ namespace potion_master
                 vialControl.Left = startX + col * (vialWidth + hSpacing);
                 vialControl.Top = startY + row * (vialHeight + vSpacing);
 
-                vialControl.Click += Vial_Click;
+               
                 panel1.Controls.Add(vialControl);
             }
         }
 
 
 
-        private void Vial_Click(object sender, EventArgs e)
+        /*private void Vial_Click(object sender, EventArgs e)
         {
             var clickedVialControl = sender as VialControl;
 
@@ -177,20 +167,30 @@ namespace potion_master
                 UpdateUI();
                 CheckWinCondition();
             }
+        }*/
+
+        public void SetSelectedVialControl(VialControl vialControl)
+        {
+            SelectedVialControl = vialControl;
         }
 
-        private void CheckWinCondition()
+        public void ClearSelectedVialControl()
+        {
+            SelectedVialControl = null;
+        }
+
+        public void CheckWinCondition()
         {
             if (gameManager.CheckWinCondition())
             {
-                congratulationsLabel.Visible = true;
+                congratulationlabel.Visible = true;
                 nextPuzzleButton.Enabled = true;
                 gameManager.AddScore();
                 UpdateUI();
             }
         }
 
-        private void UpdateUI()
+        public void UpdateUI()
         {
             scoreLabel.Text = $"Score: {gameManager.Score}";
             bestScoreLabel.Text = $"Best Score: {gameManager.BestScore}";
@@ -208,8 +208,9 @@ namespace potion_master
         private void nextPuzzleButton_Click(object sender, EventArgs e)
         {
             gameManager.GeneratePuzzle();
-            congratulationsLabel.Visible = false;
+            congratulationlabel.Visible = false;
             nextPuzzleButton.Enabled = false;
+            gameManager.Score = 0;
             RenderVials();
             UpdateUI();
         }
@@ -248,13 +249,20 @@ namespace potion_master
 
         private void VialsPanel_Resize(object sender, EventArgs e)
         {
-            RenderVials();  
+            RenderVials();
+            this.Invalidate();
         }
 
         private void Form1_Resize(object sender, EventArgs e)
-{
-    RenderVials();
-}
+        {
+            RenderVials();
+            this.Invalidate();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
 

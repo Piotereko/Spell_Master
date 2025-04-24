@@ -41,6 +41,7 @@
             bestScoreLabel = new System.Windows.Forms.Label();
             undoLabel = new System.Windows.Forms.Label();
             panel1 = new System.Windows.Forms.Panel();
+            congratulationlabel = new System.Windows.Forms.Label();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -50,7 +51,8 @@
             menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { gameToolStripMenuItem, settingsToolStripMenuItem });
             menuStrip1.Location = new System.Drawing.Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new System.Drawing.Size(782, 28);
+            menuStrip1.Padding = new System.Windows.Forms.Padding(6, 3, 0, 3);
+            menuStrip1.Size = new System.Drawing.Size(782, 30);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -96,7 +98,7 @@
             // 
             undoButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             undoButton.AutoEllipsis = true;
-            undoButton.Location = new System.Drawing.Point(12, 401);
+            undoButton.Location = new System.Drawing.Point(11, 401);
             undoButton.Name = "undoButton";
             undoButton.Size = new System.Drawing.Size(94, 29);
             undoButton.TabIndex = 1;
@@ -107,7 +109,7 @@
             // 
             nextPuzzleButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             nextPuzzleButton.AutoEllipsis = true;
-            nextPuzzleButton.Location = new System.Drawing.Point(676, 401);
+            nextPuzzleButton.Location = new System.Drawing.Point(677, 401);
             nextPuzzleButton.Name = "nextPuzzleButton";
             nextPuzzleButton.Size = new System.Drawing.Size(94, 29);
             nextPuzzleButton.TabIndex = 2;
@@ -119,7 +121,7 @@
             scoreLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             scoreLabel.AutoEllipsis = true;
             scoreLabel.AutoSize = true;
-            scoreLabel.Location = new System.Drawing.Point(112, 398);
+            scoreLabel.Location = new System.Drawing.Point(112, 397);
             scoreLabel.Name = "scoreLabel";
             scoreLabel.Size = new System.Drawing.Size(49, 20);
             scoreLabel.TabIndex = 4;
@@ -149,13 +151,28 @@
             // 
             // panel1
             // 
-            panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            panel1.Location = new System.Drawing.Point(0, 28);
+            panel1.AllowDrop = true;
+            panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            panel1.BackColor = System.Drawing.SystemColors.Control;
+            panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel1.Location = new System.Drawing.Point(0, 30);
             panel1.Name = "panel1";
-            panel1.Size = new System.Drawing.Size(782, 364);
+            panel1.Size = new System.Drawing.Size(782, 352);
             panel1.TabIndex = 7;
-            this.Resize += Form1_Resize;
+            panel1.Paint += panel1_Paint;
             panel1.Resize += VialsPanel_Resize;
+            // 
+            // congratulationlabel
+            // 
+            congratulationlabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            congratulationlabel.AutoSize = true;
+            congratulationlabel.Font = new System.Drawing.Font("Stencil", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            congratulationlabel.Location = new System.Drawing.Point(515, 407);
+            congratulationlabel.Name = "congratulationlabel";
+            congratulationlabel.Size = new System.Drawing.Size(141, 18);
+            congratulationlabel.TabIndex = 8;
+            congratulationlabel.Text = "CONGRATULATION!";
+            congratulationlabel.Visible = false;
             // 
             // Form1
             // 
@@ -163,6 +180,7 @@
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(782, 453);
             Controls.Add(panel1);
+            Controls.Add(congratulationlabel);
             Controls.Add(undoLabel);
             Controls.Add(bestScoreLabel);
             Controls.Add(scoreLabel);
@@ -170,10 +188,11 @@
             Controls.Add(undoButton);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
-            MinimumSize = new System.Drawing.Size(500, 300);
+            MinimumSize = new System.Drawing.Size(500, 298);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
+            Resize += Form1_Resize;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -195,5 +214,6 @@
         private System.Windows.Forms.Label bestScoreLabel;
         private System.Windows.Forms.Label undoLabel;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label congratulationlabel;
     }
 }
