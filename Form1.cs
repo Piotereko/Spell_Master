@@ -145,30 +145,6 @@ namespace potion_master
         }
 
 
-
-        /*private void Vial_Click(object sender, EventArgs e)
-        {
-            var clickedVialControl = sender as VialControl;
-
-            if (selectedVialControl == null)
-            {
-                selectedVialControl = clickedVialControl;
-                clickedVialControl.Highlight(true);
-            }
-            else
-            {
-                if (clickedVialControl != selectedVialControl)
-                    gameManager.PerformMove(selectedVialControl.Vial, clickedVialControl.Vial);
-
-                selectedVialControl.Highlight(false);
-                selectedVialControl = null;
-
-                RenderVials();
-                UpdateUI();
-                CheckWinCondition();
-            }
-        }*/
-
         public void SetSelectedVialControl(VialControl vialControl)
         {
             SelectedVialControl = vialControl;

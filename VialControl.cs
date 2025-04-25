@@ -29,11 +29,10 @@ namespace potion_master
             this.AllowDrop = true;
             this.MouseDown += VialControl_MouseDown;
             this.MouseMove += VialControl_MouseMove;
-           // this.MouseUp += VialControl_MouseUp;
+
             this.DragEnter += VialControl_DragEnter;
             this.DragDrop += VialControl_DragDrop;
-            //this.DragOver += VialControl_DragOver;
-           // this.QueryContinueDrag += VialControl_QueryContinueDrag;
+
         }
 
         private void VialControl_MouseDown(object sender, MouseEventArgs e)
@@ -101,13 +100,6 @@ namespace potion_master
             segmentsToPour = 0;
         }
 
-        private void VialControl_QueryContinueDrag(object sender, QueryContinueDragEventArgs e)
-        {
-            if (e.Action == DragAction.Cancel || e.Action == DragAction.Drop)
-            {
-                currentDragSource = null;
-            }
-        }
 
         private void VialControl_DragEnter(object sender, DragEventArgs e)
         {
@@ -126,22 +118,6 @@ namespace potion_master
             e.Effect = DragDropEffects.None;
         }
 
-        private void VialControl_DragOver(object sender, DragEventArgs e)
-        {
-            if (e.Data.GetDataPresent(typeof(PourData)))
-            {
-                var pourData = (PourData)e.Data.GetData(typeof(PourData));
-                int availableSpace = this.Vial.MaxCapacity - this.Vial.GetSegments().Count();
-
-                if (this.Vial.IsEmpty ||
-                    (this.Vial.Peek() == pourData.Color && availableSpace >= pourData.SegmentCount))
-                {
-                    e.Effect = DragDropEffects.Move;
-                    return;
-                }
-            }
-            e.Effect = DragDropEffects.None;
-        }
 
         private void VialControl_DragDrop(object sender, DragEventArgs e)
         {

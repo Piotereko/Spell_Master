@@ -154,7 +154,7 @@
             panel1.AllowDrop = true;
             panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             panel1.BackColor = System.Drawing.SystemColors.Control;
-            panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel1.Dock = System.Windows.Forms.DockStyle.Top;
             panel1.Location = new System.Drawing.Point(0, 30);
             panel1.Name = "panel1";
             panel1.Size = new System.Drawing.Size(782, 352);
