@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("potion master")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d4df5d927b045c3883f277ab6b44895c4be6e01a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+206a1555521e6b8d423f31e36c4ec4e3a1865f23")]
 [assembly: System.Reflection.AssemblyProductAttribute("potion master")]
 [assembly: System.Reflection.AssemblyTitleAttribute("potion master")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

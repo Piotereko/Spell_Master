@@ -162,14 +162,15 @@ namespace potion_master
 
             using (GraphicsPath path = new GraphicsPath())
             {
-                path.AddArc(5, height - radius, width, radius, 0, 180);
+                
                 path.AddLine(5, height - radius / 2, 5, 5);
-                path.AddLine(5 + width, 5, 5 + width, height - radius / 2);
+               path.AddLine(5 + width, 5, 5 + width, height - radius / 2);
+                path.AddArc(5, height - radius, width, radius, 0, 180);
 
-                g.DrawPath(new Pen(Color.Black, 5), path);
                 g.SetClip(path);
                 DrawSegments(g, width, height);
                 g.ResetClip();
+                g.DrawPath(new Pen(Color.Black, 10), path);
             }
         }
 

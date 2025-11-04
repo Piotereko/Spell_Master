@@ -225,6 +225,7 @@ namespace potion_master
 
         private void VialsPanel_Resize(object sender, EventArgs e)
         {
+           // base.Resize(sender, e);
             RenderVials();
             this.Invalidate();
         }
@@ -235,6 +236,7 @@ namespace potion_master
             this.Invalidate();
         }
 
+        
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
