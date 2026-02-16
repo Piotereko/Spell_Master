@@ -30,7 +30,7 @@ Potion Master is an interactive application that simulates a potion brewing work
 
 1. Clone the repository:
 ```powershell
-git clone https://github.com/WUT-MiNI/PiGE_25L_01188997_WinForms-Lab2.git
+
 ```
 
 2. Open the solution file in Visual Studio
@@ -59,20 +59,14 @@ Please ensure your code follows the existing style and includes appropriate test
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
 
 ## 👥 Authors
 
-- Student ID: 01188997
 - Course: Programming in Graphical Environment
 - Institution: Warsaw University of Technology, Faculty of Mathematics and Information Science
 
-## 📫 Support
 
-For support and questions:
-- Open an issue in the GitHub repository
-- Contact course instructors during office hours
-- Check the course materials and documentation
 
 ## 🙏 Acknowledgments
 
